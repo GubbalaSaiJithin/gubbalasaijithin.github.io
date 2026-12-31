@@ -3,60 +3,276 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sai Jithin Gubbala · Applied Machine Learning</title>
-<meta name="description" content="Berlin-based master's student at SRH University. Explore machine learning experiments in search, support ticket routing and electricity demand monitoring.">
-<meta name="theme-color" content="#faf9f5">
+<title>Sai Jithin Gubbala · AI &amp; Machine Learning · Berlin</title>
+<meta name="description" content="I’m Sai Jithin, an MSc student in Berlin working on search, generative AI and machine learning. Explore five projects and try the experiments.">
+<meta name="theme-color" content="#fcfbf7">
+<link rel="canonical" href="https://gubbalasaijithin.github.io/">
+<meta property="og:title" content="Sai Jithin Gubbala · Machine Learning Portfolio">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Explore five projects in search, time series and generative AI, with interactive results and source code.">
+<meta property="og:url" content="https://gubbalasaijithin.github.io/">
+<meta property="og:image" content="https://gubbalasaijithin.github.io/berlin.png">
+<meta property="og:image:alt" content="Berlin skyline with a vermilion sun">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/Newsreader.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="portfolio.css">
+<link rel="preload" href="fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="portfolio.css?v=2">
 <script>try{if(localStorage.getItem('jithin-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
-<script defer src="experiments.js"></script>
-<script defer src="portfolio.js"></script>
+<script defer src="experiments.js?v=2"></script>
+<script defer src="portfolio.js?v=2"></script>
 </head>
 <body id="top">
+<!-- Lucide v0.555.0 · see lucide-LICENSE.txt -->
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
-<symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .7A11.55 11.55 0 0 0 8.35 23.2c.58.1.79-.25.79-.55v-2.17c-3.23.7-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.71 1.26 3.38.96.1-.75.41-1.26.74-1.55-2.58-.3-5.3-1.29-5.3-5.74 0-1.27.46-2.3 1.2-3.1-.12-.3-.52-1.48.11-3.07 0 0 .99-.32 3.19 1.18a11.2 11.2 0 0 1 5.8 0c2.21-1.5 3.2-1.18 3.2-1.18.63 1.59.23 2.77.1 3.07.75.8 1.2 1.83 1.2 3.1 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.17v3.18c0 .31.21.66.8.55A11.55 11.55 0 0 0 12 .7Z"/></symbol>
-<symbol id="linkedin" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2Zm1.7 8v10.5H8V9ZM6.33 3.8a1.94 1.94 0 1 0 .01 3.88 1.94 1.94 0 0 0-.01-3.88ZM10.2 9v10.5h3.3v-5.2c0-1.5.3-2.77 1.98-2.77 1.65 0 1.74 1.55 1.74 2.87v5.1h3.25v-5.74c0-2.8-.6-4.99-3.85-4.99-1.61 0-2.73.89-3.2 1.77V9Z"/></symbol>
-<symbol id="file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z M13 2v6h6M9 12h6m-6 4h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="i-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</symbol>
+<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+  <rect x="2" y="4" width="20" height="16" rx="2" />
+</symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</symbol>
+<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+</symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M20 6 9 17l-5-5" />
+</symbol>
+<symbol id="i-layout-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="7" height="7" x="3" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="14" rx="1" />
+  <rect width="7" height="7" x="3" y="14" rx="1" />
+</symbol>
+<symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M3 5h.01" />
+  <path d="M3 12h.01" />
+  <path d="M3 19h.01" />
+  <path d="M8 5h13" />
+  <path d="M8 12h13" />
+  <path d="M8 19h13" />
+</symbol>
+<symbol id="i-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 7v14" />
+  <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+</symbol>
+<symbol id="i-code-xml" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" />
+</symbol>
+<symbol id="i-chart-spline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+  <path d="M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7" />
+</symbol>
+<symbol id="i-graduation-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+  <path d="M22 10v6" />
+  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+</symbol>
+<symbol id="i-briefcase-business" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 12h.01" />
+  <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+  <path d="M22 13a18.15 18.15 0 0 1-20 0" />
+  <rect width="20" height="14" x="2" y="6" rx="2" />
+</symbol>
+<symbol id="i-languages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m5 8 6 6" />
+  <path d="m4 14 6-6 2-3" />
+  <path d="M2 5h12" />
+  <path d="M7 2h1" />
+  <path d="m22 22-5-10-5 10" />
+  <path d="M14 18h6" />
+</symbol>
+<symbol id="i-flask-conical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
+  <path d="M6.453 15h11.094" />
+  <path d="M8.5 2h7" />
+</symbol>
+<symbol id="i-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" />
+</symbol>
+<symbol id="i-git" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .7A11.55 11.55 0 0 0 8.35 23.2c.58.1.79-.25.79-.55v-2.17c-3.23.7-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.71 1.26 3.38.96.1-.75.41-1.26.74-1.55-2.58-.3-5.3-1.29-5.3-5.74 0-1.27.46-2.3 1.2-3.1-.12-.3-.52-1.48.11-3.07 0 0 .99-.32 3.19 1.18a11.2 11.2 0 0 1 5.8 0c2.21-1.5 3.2-1.18 3.2-1.18.63 1.59.23 2.77.1 3.07.75.8 1.2 1.83 1.2 3.1 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.17v3.18c0 .31.21.66.8.55A11.55 11.55 0 0 0 12 .7Z"/></symbol>
+<symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2Zm1.7 8v10.5H8V9ZM6.33 3.8a1.94 1.94 0 1 0 .01 3.88 1.94 1.94 0 0 0-.01-3.88ZM10.2 9v10.5h3.3v-5.2c0-1.5.3-2.77 1.98-2.77 1.65 0 1.74 1.55 1.74 2.87v5.1h3.25v-5.74c0-2.8-.6-4.99-3.85-4.99-1.61 0-2.73.89-3.2 1.77V9Z"/></symbol>
+
 </svg>
 <a class="skip" href="#work">Skip to projects</a>
-<header><nav class="wrap">
-<a href="#top" class="name"><img src="mark.svg" alt="" width="33" height="33">Sai Jithin Gubbala</a>
-<div class="navlinks"><a href="#work">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></div>
-<button id="theme" aria-label="Switch to dark mode" title="Switch theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="moon" d="M20.8 14.2A9.1 9.1 0 0 1 9.8 3.1a9.1 9.1 0 1 0 11 11.1Z"/><g class="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button>
-<a class="cv" href="Sai-Jithin-Gubbala-CV.pdf"><svg aria-hidden="true"><use href="#file"/></svg>View CV</a>
+<header><nav class="wrap" aria-label="Main">
+  <a href="#top" class="name"><img src="mark.svg" alt="" width="34" height="34">Sai Jithin Gubbala</a>
+  <div class="navlinks" id="navlinks"><a href="#work">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+  <div class="utilities">
+    <button id="theme" class="toggle" aria-label="Switch to dark mode" title="Switch theme"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
+    <a class="cv" href="Sai-Jithin-Gubbala-CV.pdf"><svg class="icon" aria-hidden="true"><use href="#i-file-text"/></svg>View CV</a>
+    <button id="menu" class="toggle" aria-expanded="false" aria-label="Navigation menu" aria-controls="navlinks"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
 </nav></header>
 <main class="wrap">
 <section class="hero" aria-labelledby="headline">
-<div class="intro">
-<p class="kicker"><span class="dot"></span>Berlin, Germany <span class="divider">/</span> Open to internships</p>
-<h1 id="headline">Machine learning<br><i>in practice.</i></h1>
-<p class="deck">I’m Sai Jithin, a Big Data &amp; AI master’s student at SRH University in Berlin. I build search tools, test how models fail and explore when a human should step in.</p>
-<div class="socials"><a href="https://github.com/GubbalaSaiJithin"><svg aria-hidden="true"><use href="#git"/></svg>GitHub</a>
-<a href="https://www.linkedin.com/in/sai-jithin-gubbala-51b5631aa/"><svg aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a>
-<a href="mailto:saijithin10@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>Email</a></div>
-</div>
-<img class="sky" src="berlin.png" width="1536" height="1024" fetchpriority="high" alt="An ink illustration of Berlin Cathedral and the TV tower above the Spree, with a red sun.">
+  <div class="intro">
+    <p class="kicker"><span class="dot"></span>Open to AI &amp; ML internships</p>
+    <h1 id="headline">Hi, I’m <em>Sai Jithin.<svg viewBox="0 0 352 22" preserveAspectRatio="none" fill="currentColor" aria-hidden="true"><path d="M3 16C86 3 202 -6 333 10L347 14Q350 16 344 16C210 4 120 7 11 20Q-2 22 3 16Z"/><path d="M69 18Q171 4 286 12Q189 8 73 20Z"/></svg></em></h1>
+    <p class="deck">I’m a <strong>Big Data &amp; AI</strong> master’s student at SRH University in Berlin. I build search tools, test AI assistants and look for unusual patterns in everyday data.</p>
+    <div class="socials">
+      <a class="primary" href="#work"><svg class="icon" aria-hidden="true"><use href="#i-layout-grid"/></svg>Explore projects</a>
+      <a href="https://github.com/GubbalaSaiJithin"><svg class="icon" aria-hidden="true"><use href="#i-git"/></svg>GitHub</a>
+      <a href="https://www.linkedin.com/in/sai-jithin-gubbala-51b5631aa/"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+      <a class="hero-mail" href="mailto:saijithin10@gmail.com" aria-label="Email Sai Jithin" title="saijithin10@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a>
+    </div>
+  </div>
+  <figure>
+    <img class="sky" src="art/berlin.webp" width="1536" height="1024" fetchpriority="high" alt="An ink drawing of Berlin Cathedral and the TV tower above the Spree.">
+    <figcaption>Berlin, Germany<svg viewBox="0 0 112 46" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 5Q35 -1 46 13C59 29 30 33 33 16C37 -1 78 9 99 39" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4 5"/><circle cx="102" cy="40" r="4" fill="currentColor"/></svg></figcaption>
+  </figure>
 </section>
 <section id="work" aria-labelledby="worktitle">
-<div class="sectionhead"><h2 id="worktitle">Selected projects</h2>
-<div class="filters" role="group" aria-label="Filter projects"><button aria-pressed="true" data-filter="all">All</button><button aria-pressed="false" data-filter="search">Search &amp; NLP</button><button aria-pressed="false" data-filter="time">Time series</button></div></div>
-<div class="list">
-<a class="project" data-group="search" href="#hybrid-search"><span class="motif"></span><span class="title">Hybrid Search Benchmark<small>BM25 · MiniLM · PyTorch</small></span><span class="question">Can combining keywords and embeddings find more relevant papers?</span><span class="read">View study</span></a>
-<a class="project" data-group="time" href="#grid-monitor"><span class="motif"></span><span class="title">German Grid Monitor<small>Python · scikit-learn · SQLite</small></span><span class="question">Which hours of Germany’s electricity demand deserve a closer look?</span><span class="read">View study</span></a>
-<a class="project" data-group="search" href="#triage"><span class="motif"></span><span class="title">Support Ticket Triage<small>TF-IDF · SVM · Flask</small></span><span class="question">When should a support ticket go to a person for review?</span><span class="read">View study</span></a>
-<a class="project" data-group="search" href="#evidence"><span class="motif"></span><span class="title">Document Evidence Assistant<small>RAG · FLAN-T5 · Flask</small></span><span class="question">Can a local language model decline a question when the documents don’t support an answer?</span><span class="read">View study</span></a>
-<a class="project" data-group="time" href="#forecast"><span class="motif"></span><span class="title">Bike Demand Forecasting<small>Gradient boosting · pandas · SQL</small></span><span class="question">Can an hourly forecast beat last week’s rental count?</span><span class="read">View study</span></a>
-</div>
-<noscript>Read the <a href="search-report.html">search report</a>, open the <a href="grid-report.html">grid dashboard</a> or browse <a href="https://github.com/GubbalaSaiJithin">all repositories</a>. Enable JavaScript for the interactive studies.</noscript>
+  <div class="sectionhead">
+    <h2 id="worktitle">Selected projects<span>.</span></h2>
+    <div class="options">
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button aria-pressed="true" data-filter="all">All</button>
+        <button aria-pressed="false" data-filter="search">Search &amp; NLP</button>
+        <button aria-pressed="false" data-filter="time">Time series</button>
+      </div>
+      <div class="views" role="group" aria-label="Project layout">
+        <button aria-label="Grid view" title="Grid view" data-view="grid" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-layout-grid"/></svg></button>
+        <button aria-label="List view" title="List view" data-view="list" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div role="status" id="count" class="sr"></div>
+  <div class="list">
+    <article class="case" data-group="search">
+      <a class="project" data-slug="hybrid-search" href="https://github.com/GubbalaSaiJithin/retrieval-benchmark" aria-labelledby="name-hybrid-search">
+        <div class="art"><img src="art/search.webp" width="1536" height="1024" loading="lazy" decoding="async" alt=""></div>
+        <span class="overline">Information retrieval</span>
+        <h3 id="name-hybrid-search" class="title">Hybrid Search Benchmark</h3>
+        <p>Combining keyword and embedding search found a relevant paper in the top three for <b>220 of 300 queries</b>, up from 210 with keywords alone.</p>
+        <span class="stack">BM25 · MiniLM · PyTorch</span>
+      </a>
+      <div class="case-actions">
+        <a class="study-link" data-slug="hybrid-search" href="https://github.com/GubbalaSaiJithin/retrieval-benchmark" aria-label="Read the Hybrid Search Benchmark case study"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg>Read study</a>
+        <a href="search-report.html"><svg class="icon" aria-hidden="true"><use href="#i-chart-spline"/></svg>Query explorer</a>
+        <a class="source" href="https://github.com/GubbalaSaiJithin/retrieval-benchmark" aria-label="Source code for Hybrid Search Benchmark"><svg class="icon" aria-hidden="true"><use href="#i-git"/></svg>Code</a>
+      </div>
+    </article>
+    <article class="case" data-group="time">
+      <a class="project" data-slug="grid-monitor" href="https://github.com/GubbalaSaiJithin/grid-monitor" aria-labelledby="name-grid-monitor">
+        <div class="art"><img src="art/grid.webp" width="1536" height="1024" loading="lazy" decoding="async" alt=""></div>
+        <span class="overline">Anomaly detection</span>
+        <h3 id="name-grid-monitor" class="title">German Grid Monitor</h3>
+        <p>A replay of Germany’s electricity demand grouped 104 unusual hours into <b>65 periods for review</b> across 2025.</p>
+        <span class="stack">Python · scikit-learn · SQLite</span>
+      </a>
+      <div class="case-actions">
+        <a class="study-link" data-slug="grid-monitor" href="https://github.com/GubbalaSaiJithin/grid-monitor" aria-label="Read the German Grid Monitor case study"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg>Read study</a>
+        <a href="grid-report.html"><svg class="icon" aria-hidden="true"><use href="#i-chart-spline"/></svg>Load dashboard</a>
+        <a class="source" href="https://github.com/GubbalaSaiJithin/grid-monitor" aria-label="Source code for German Grid Monitor"><svg class="icon" aria-hidden="true"><use href="#i-git"/></svg>Code</a>
+      </div>
+    </article>
+    <article class="case" data-group="search">
+      <a class="project" data-slug="triage" href="https://github.com/GubbalaSaiJithin/support-ticket-triage" aria-labelledby="name-triage">
+        <div class="art"><img src="art/triage.webp" width="1536" height="1024" loading="lazy" decoding="async" alt=""></div>
+        <span class="overline">Text classification</span>
+        <h3 id="name-triage" class="title">Support Ticket Triage</h3>
+        <p>A classifier sorts banking questions into 77 categories and sends uncertain cases to a person. It reached <b>88.25% accuracy</b> on 3,080 test queries.</p>
+        <span class="stack">Python · Flask · TF-IDF</span>
+      </a>
+      <div class="case-actions">
+        <a class="study-link" data-slug="triage" href="https://github.com/GubbalaSaiJithin/support-ticket-triage" aria-label="Read the Support Ticket Triage case study"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg>Read study</a>
+        
+        <a class="source" href="https://github.com/GubbalaSaiJithin/support-ticket-triage" aria-label="Source code for Support Ticket Triage"><svg class="icon" aria-hidden="true"><use href="#i-git"/></svg>Code</a>
+      </div>
+    </article>
+    <article class="case" data-group="search">
+      <a class="project" data-slug="evidence" href="https://github.com/GubbalaSaiJithin/document-evidence-assistant" aria-labelledby="name-evidence">
+        <div class="art"><img src="art/evidence.webp" width="1536" height="1024" loading="lazy" decoding="async" alt=""></div>
+        <span class="overline">Generative AI</span>
+        <h3 id="name-evidence" class="title">Document Evidence Assistant</h3>
+        <p>A local assistant searches documents and cites the page it used. Try <b>four recorded examples</b> to see when it answers and when it declines.</p>
+        <span class="stack">FLAN-T5 · Transformers · Flask</span>
+      </a>
+      <div class="case-actions">
+        <a class="study-link" data-slug="evidence" href="https://github.com/GubbalaSaiJithin/document-evidence-assistant" aria-label="Read the Document Evidence Assistant case study"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg>Read study</a>
+        
+        <a class="source" href="https://github.com/GubbalaSaiJithin/document-evidence-assistant" aria-label="Source code for Document Evidence Assistant"><svg class="icon" aria-hidden="true"><use href="#i-git"/></svg>Code</a>
+      </div>
+    </article>
+    <article class="case" data-group="time">
+      <a class="project" data-slug="forecast" href="https://github.com/GubbalaSaiJithin/hourly-demand-forecasting" aria-labelledby="name-forecast">
+        <div class="art"><img src="art/bike.webp" width="1536" height="1024" loading="lazy" decoding="async" alt=""></div>
+        <span class="overline">Time series</span>
+        <h3 id="name-forecast" class="title">Bike Demand Forecasting</h3>
+        <p>In Washington, DC, the hourly forecast missed by <b>29 rentals on average</b>. Using the previous week’s count missed by 66.</p>
+        <span class="stack">Python · pandas · SQL</span>
+      </a>
+      <div class="case-actions">
+        <a class="study-link" data-slug="forecast" href="https://github.com/GubbalaSaiJithin/hourly-demand-forecasting" aria-label="Read the Bike Demand Forecasting case study"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg>Read study</a>
+        
+        <a class="source" href="https://github.com/GubbalaSaiJithin/hourly-demand-forecasting" aria-label="Source code for Bike Demand Forecasting"><svg class="icon" aria-hidden="true"><use href="#i-git"/></svg>Code</a>
+      </div>
+    </article>
+    <aside class="mini" aria-labelledby="try-title">
+      <span class="overline"><svg class="icon" aria-hidden="true"><use href="#i-flask-conical"/></svg>Try the benchmark</span>
+      <h3 id="try-title">How far should an AI assistant read?</h3>
+      <p>Choose how many papers it can read. See how often it finds at least one relevant paper in 300 searches.</p>
+      <label for="depth">Papers per search</label>
+      <select id="depth"><option value="1">1</option><option value="3" selected>3</option><option value="5">5</option><option value="10">10</option><option value="25">25</option><option value="100">100</option></select>
+      <output id="depth-result" for="depth"></output>
+      <a class="mini-link" href="search-report.html">Explore all 300 queries</a>
+      <small><a href="https://huggingface.co/datasets/BeIR/scifact">BEIR SciFact</a> · Adapted results · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small>
+    </aside>
+  </div>
 </section>
-<section id="about" class="split">
-<div><h2>About me</h2><p>I studied computer science with a focus on AI and machine learning in Hyderabad. Now I’m in my third semester at SRH University in Berlin, looking for an AI or ML engineering internship in Germany.</p><p>I’m especially interested in retrieval for generative AI. A higher search score is useful, but I also want to see the questions where a relevant result disappeared from the first page.</p></div>
-<dl><div><dt>Education</dt><dd>M.Sc. Big Data and Artificial Intelligence<br><span>SRH University · 2025 – 2027, expected</span></dd><dd>B.E. Computer Science and Engineering (AI and ML)<br><span>Neil Gogte Institute of Technology · 2021 – 2025</span></dd></div><div><dt>Experience</dt><dd>Web Application Intern<br><span>Marvel Infratech · Jul – Nov 2024</span></dd></div><div><dt>Languages</dt><dd>English (C1) · German (A2)</dd></div></dl>
+<section id="about" class="split" aria-labelledby="about-title">
+  <div>
+    <h2 id="about-title">From Hyderabad <i>to Berlin.</i></h2>
+    <p>I studied computer science in Hyderabad, where I focused on AI and machine learning. Now I’m in my third semester at SRH University in Berlin.</p>
+    <p>One result from my search project still stands out to me. Combining two methods helped on average, but for one query it pushed the right paper from second to seventeenth. An assistant reading the first three papers would have missed it.</p>
+    <p>That’s why I look at individual mistakes alongside the overall score. <a href="search-report.html">Explore the search results</a>.</p>
+  </div>
+  <dl>
+    <div><dt><svg class="icon" aria-hidden="true"><use href="#i-graduation-cap"/></svg>Education</dt><dd>M.Sc. Big Data and Artificial Intelligence<small>SRH University · 2025 – 2027, expected</small></dd><dd>B.E. Computer Science and Engineering (AI and ML)<small>Neil Gogte Institute of Technology · 2021 – 2025</small></dd></div>
+    <div><dt><svg class="icon" aria-hidden="true"><use href="#i-briefcase-business"/></svg>Experience</dt><dd>Web Application Intern<small>Marvel Infratech · Jul – Nov 2024</small></dd></div>
+    <div><dt><svg class="icon" aria-hidden="true"><use href="#i-code-xml"/></svg>Tools</dt><dd>Python, SQL, scikit-learn, PyTorch, Hugging Face Transformers, Flask and Git</dd></div>
+    <div><dt><svg class="icon" aria-hidden="true"><use href="#i-languages"/></svg>Languages</dt><dd>English (C1) · German (A2)</dd></div>
+  </dl>
 </section>
-<footer id="contact"><div><h2>Get in touch</h2><p>For internships, project questions or collaboration.</p></div>
-<div class="email"><a href="mailto:saijithin10@gmail.com">saijithin10@gmail.com</a><button id="copy">Copy email</button></div></footer>
-<div class="bottom"><span>Sai Jithin Gubbala · Berlin</span><a href="#top">Back to top</a></div>
 </main>
-<dialog aria-labelledby="case-name"><div class="sticky"><span>Project study</span><button id="close" aria-label="Close study">Close <span aria-hidden="true">×</span></button></div><article></article></dialog>
+<footer id="contact"><div class="wrap">
+  <div class="reach">
+    <div><h2>Get in touch<span>.</span></h2><p>I’m looking for an AI or ML engineering internship in Germany and I’m open to relocating.</p></div>
+    <div class="email"><a href="mailto:saijithin10@gmail.com">saijithin10@gmail.com</a><button aria-label="Copy email address" title="Copy email address" id="copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></button><span id="copy-status" role="status"></span></div>
+  </div>
+  <div class="bottom"><span>Sai Jithin Gubbala · Berlin</span><div><a href="https://github.com/GubbalaSaiJithin"><svg class="icon" aria-hidden="true"><use href="#i-git"/></svg>GitHub</a>
+      <a href="https://www.linkedin.com/in/sai-jithin-gubbala-51b5631aa/"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a><a href="#top">Back to top</a></div></div>
+</div></footer>
+<dialog aria-labelledby="case-name"><div class="sticky"><span>Project study</span><button id="close" aria-label="Close study">Close <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div><article></article></dialog>
 </body></html>
