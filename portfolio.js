@@ -12,12 +12,11 @@ const filters=all('.filters button');
 function themeLabel(){
  const mode=root.dataset.theme==='dark'?'light':'dark';
  theme.setAttribute('aria-label','Switch to '+mode+' mode');
- document.querySelector('meta[name=theme-color]').content=mode==='light'?'#181a19':'#fcfbf7';
+ document.querySelector('meta[name=theme-color]').content=mode==='light'?'#090c12':'#f6f9fd';
 }
 themeLabel();
 theme.onclick=()=>{
  root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
- try{localStorage.setItem('jithin-theme',root.dataset.theme)}catch{}
  themeLabel();
 };
 function setMenu(open){
@@ -119,7 +118,7 @@ const studies={
    panel:'<label for="day">First seven complete test days · Washington, DC</label><select id="day">'+Object.keys(results.bike).map(k=>'<option>'+k+'</option>').join('')+'</select><output></output>',
    update(){const a=results.bike[$('#day').value],mx=Math.max(...a.flat());const err=i=>(a.reduce((n,x)=>n+Math.abs(x[0]-x[i]),0)/24).toFixed(1);
    const plot=i=>a.map((x,j)=>(j?'L':'M')+(10+20*j)+' '+(140-x[i]*130/mx)).join(' ');
-   $('.panel output').innerHTML='<svg class="plot" viewBox="0 0 480 175" role="img" aria-label="Hourly rentals and two forecasts on the selected date">'+stroke('M10 140h460','var(--rule)')+stroke(plot(2),'var(--muted)',1.55).replace('<path','<path stroke-dasharray="5 6"')+stroke(plot(1),'var(--accent)',3)+stroke(plot(0),'var(--ink)',2.5)+'<g fill="currentColor" font-size="17"><text x="10" y="165">00:00</text><text x="222" y="165">12:00</text><text x="427" y="165">23:00</text></g></svg><p class="note">Solid · observed &nbsp; <strong>Red · forecast</strong> &nbsp; Dashed · prior week</p>Mean absolute error for this day was '+err(1)+' rentals per hour for the model and '+err(2)+' for the weekly baseline.'},
+   $('.panel output').innerHTML='<svg class="plot" viewBox="0 0 480 175" role="img" aria-label="Hourly rentals and two forecasts on the selected date">'+stroke('M10 140h460','var(--rule)')+stroke(plot(2),'var(--muted)',1.55).replace('<path','<path stroke-dasharray="5 6"')+stroke(plot(1),'var(--accent)',3)+stroke(plot(0),'var(--ink)',2.5)+'<g fill="currentColor" font-size="17"><text x="10" y="165">00:00</text><text x="222" y="165">12:00</text><text x="427" y="165">23:00</text></g></svg><p class="note">Solid · observed &nbsp; <strong>Blue · forecast</strong> &nbsp; Dashed · prior week</p>Mean absolute error for this day was '+err(1)+' rentals per hour for the model and '+err(2)+' for the weekly baseline.'},
    takeaway:'Across 2,543 test hours the average absolute error was 29.14 rentals per hour versus 66.43 for the weekly baseline. This evaluation covers rolling one-hour predictions. Forecasting a whole day ahead would require a different test.',
    credit:'Adapted from <a href="https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset">Fanaee-T, UCI Bike Sharing</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.'
  }

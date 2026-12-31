@@ -1,13 +1,32 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hybrid Search Benchmark · SciFact</title>
+<meta name="theme-color" content="#090c12">
+<link rel="icon" href="mark.svg?v=3" type="image/svg+xml">
 <style>
 *{box-sizing:border-box}
-:root{--ink:#172a2a;--muted:#526465;--rule:#c9d1cb;--teal:#086654;--orange:#ad471c}
-body{margin:0;color:var(--ink);background:#faf9f5;font:16px/1.53 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+
+@font-face{font-family:DM;src:url('fonts/dm-sans-normal.woff2') format('woff2');font-weight:100 1000;font-display:swap}
+:root{
+  color-scheme:dark;
+  --page:#090c12;--panel:#101620;--control:#172131;--border:#26303f;
+  --ink:#f3f6fc;--muted:#abb6c9;--accent:#70b4ff;--mint:#5de3c0;
+  --warning:#ffae7e;--band:#243e60;--neutral:#52627a;--input-edge:#54657f;
+  --sea:var(--mint);--teal:var(--mint);--rule:var(--border);--line:var(--border);
+  --warm:var(--warning);--orange:var(--warning);--dark:var(--panel);
+  --sans:DM,system-ui,sans-serif;
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --page:#f6f9fd;--panel:#fff;--control:#eff4fb;--border:#d4deed;
+  --ink:#111b2d;--muted:#475771;--accent:#165ac3;--mint:#006b57;
+  --warning:#a33b08;--band:#cfe2ff;--neutral:#95a5bc;--input-edge:#74839d;
+}
+
+body{margin:0;color:var(--ink);background:var(--page);font:16px/1.53 var(--sans);font-variant-numeric:tabular-nums}
 main{width:min(94%,950px);margin:2rem auto 4rem}
 header{display:flex;justify-content:space-between;font:600 .85rem ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;padding:1rem 0;border-bottom:2px solid}
 h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.04}
@@ -18,7 +37,7 @@ table{width:100%;border-collapse:collapse;font-size:clamp(.72rem,2vw,1rem);text-
 th,td{border-bottom:1px solid var(--rule);padding:.8rem .35rem;vertical-align:middle}
 thead th{color:var(--muted);font-weight:500;line-height:1.3}
 td{font-variant-numeric:tabular-nums}
-td i{margin-top:.34rem;display:block;width:94%;height:.3rem;background:linear-gradient(to right,var(--teal) var(--pct),#dae2dc var(--pct))}
+td i{margin-top:.34rem;display:block;width:94%;height:.3rem;background:linear-gradient(to right,var(--teal) var(--pct),var(--control) var(--pct))}
 #scores{table-layout:fixed;margin:1.8rem 0 1.15rem}
 #scores th:first-child{width:21%}
 .note,footer{font-size:.89rem;max-width:48rem}
@@ -26,14 +45,14 @@ section,footer{border-top:1px solid var(--rule);margin-top:2rem;padding-top:1.9r
 .controls{display:flex;gap:.45rem;flex-wrap:wrap;margin:1rem 0}
 button,select{cursor:pointer;padding:.48rem .7rem;border:1px solid var(--rule);background:transparent;color:var(--ink);font:inherit;border-radius:.3rem}
 button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
-button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #5169cf;outline-offset:2px}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 button:disabled{opacity:.5;cursor:default}
 strong{font-weight:650}
 a{color:var(--teal)}
 #delta{font-size:1.08rem}
 .strip{display:flex;height:1.3rem;overflow:hidden;border-radius:.25rem;margin:1.5rem 0 .4rem}
 .win{color:var(--teal)}.loss{color:var(--orange)}.tie{color:var(--muted)}
-.strip .win{background:var(--teal)}.strip .loss{background:var(--orange)}.strip .tie{background:#c9d3ce}
+.strip .win{background:var(--teal)}.strip .loss{background:var(--orange)}.strip .tie{background:var(--neutral)}
 #legend{display:flex;gap:1.25rem;font-size:.95rem;flex-wrap:wrap}
 #detail{table-layout:fixed}
 #detail td{padding:.49rem .35rem}
@@ -45,12 +64,80 @@ body{font-size:.92rem}
 button,select{font-size:.89rem}
 #legend{gap:.65rem}
 }
+
+.folio-bar{border-bottom:1px solid var(--border)}
+.folio-nav,.folio-name,.folio-nav button{display:flex;align-items:center}
+.folio-nav{width:min(92%,1220px);margin:auto;min-height:70px;gap:1.45rem;font:600 .94rem/1.3 var(--sans)}
+.folio-name{gap:.65rem;margin-right:auto;font-size:1.06rem;letter-spacing:-.03em}
+.folio-nav a{color:var(--ink);text-decoration:none;padding:.75rem 0}
+.folio-nav a:last-of-type{color:var(--accent)}
+.folio-nav a:hover{text-decoration:underline;text-underline-offset:.25em}
+.folio-nav button{padding:0;justify-content:center;width:40px;height:40px;border:none;border-radius:50%;background:none;flex:none}
+.folio-nav button:hover{background:var(--control);color:var(--accent)}
+.folio-nav button[hidden],[data-theme=dark] .moon,[data-theme=light] .sun{display:none}
+a{text-underline-offset:.2em}
+button,select{min-height:38px}
+select{background:var(--control);border-color:var(--input-edge)}
+select:hover,summary:hover{color:var(--accent)}
+::selection{background:var(--mint);color:var(--page)}
+@media(max-width:520px){
+  .folio-nav{min-height:58px;gap:.45rem;font-size:.84rem}
+  .folio-name{font-size:.87rem;gap:.35rem}
+  .folio-name img{width:22px;height:22px}
+  .folio-nav button{width:32px}
+}
+@media(max-width:355px){
+  .folio-nav{font-size:.76rem;gap:.25rem}
+  .folio-name{font-size:.8rem}
+}
+
+header{gap:1rem;border-bottom:1px solid var(--border);color:var(--mint)}
+header span:last-child{text-align:right;color:var(--muted)}
+h1,h2{font-family:var(--sans);font-weight:620;line-height:1.1}
+h1{font-size:clamp(2rem,4.8vw,3.55rem)}
+h2{font-size:clamp(1.5rem,3vw,2rem)}
+button{background:var(--panel);border-color:var(--input-edge)}
+button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--page);font-weight:600}
+button:hover:enabled{border-color:var(--accent)}
+td i{border-radius:2px}
+#detail tbody tr:hover{background:var(--control)}
+#detail td:last-child{font-family:ui-monospace,monospace}
+code{color:var(--ink)}
+@media(max-width:550px){
+  main{width:92%}
+  #scores th,#detail th{overflow-wrap:anywhere}
+  .bottom button{padding-inline:.6rem}
+}
 </style>
 </head>
 <body>
-<nav aria-label="Portfolio" style="border-bottom:1px solid #ccc9c2;padding:13px 5%;font:500 15px/1.5 system-ui,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fbfaf7;color:#232220">
-<a style="display:inline-flex;align-items:center;gap:9px;color:inherit;text-decoration:none" href="index.html#work"><img src="mark.svg" width="22" height="22" alt="">Sai Jithin Gubbala</a>
-<a style="color:#9e371d;text-underline-offset:3px" href="index.html#hybrid-search">Back to project</a></nav>
+<div class="folio-bar">
+  <nav class="folio-nav" aria-label="Portfolio">
+    <a class="folio-name" href="index.html#work"><img src="mark.svg?v=3" width="28" height="28" alt="">Sai Jithin Gubbala</a>
+    <a href="index.html#hybrid-search">Back to project</a>
+    <button id="theme" hidden aria-label="Switch to light mode" type="button">
+      <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+      </svg>
+      <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg>
+    </button>
+  </nav>
+</div>
+<script>
+(() => {
+  const root = document.documentElement;
+  const button = document.getElementById('theme');
+  const meta = document.querySelector('meta[name=theme-color]');
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    const light = root.dataset.theme === 'dark';
+    root.dataset.theme = light ? 'light' : 'dark';
+    button.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+    meta.content = getComputedStyle(root).getPropertyValue('--page').trim();
+  });
+})();
+</script>
+
 <main>
 <header><span>Information retrieval</span><span>BEIR / SciFact test</span></header>
 <h1>Hybrid search benchmark</h1>

@@ -1,12 +1,31 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Grid Monitor · Germany, 2025</title>
-  <style>*{box-sizing:border-box}
-:root{--ink:#172e29;--muted:#547169;--dark:#11392f;--sea:#057462;--line:#dce7e1;--warm:#ab451f}
-body{margin:0;color:var(--ink);background:#f4f7f4;font:15px/1.5 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+  <meta name="theme-color" content="#090c12">
+<link rel="icon" href="mark.svg?v=3" type="image/svg+xml">
+<style>*{box-sizing:border-box}
+
+@font-face{font-family:DM;src:url('fonts/dm-sans-normal.woff2') format('woff2');font-weight:100 1000;font-display:swap}
+:root{
+  color-scheme:dark;
+  --page:#090c12;--panel:#101620;--control:#172131;--border:#26303f;
+  --ink:#f3f6fc;--muted:#abb6c9;--accent:#70b4ff;--mint:#5de3c0;
+  --warning:#ffae7e;--band:#243e60;--neutral:#52627a;--input-edge:#54657f;
+  --sea:var(--mint);--teal:var(--mint);--rule:var(--border);--line:var(--border);
+  --warm:var(--warning);--orange:var(--warning);--dark:var(--panel);
+  --sans:DM,system-ui,sans-serif;
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --page:#f6f9fd;--panel:#fff;--control:#eff4fb;--border:#d4deed;
+  --ink:#111b2d;--muted:#475771;--accent:#165ac3;--mint:#006b57;
+  --warning:#a33b08;--band:#cfe2ff;--neutral:#95a5bc;--input-edge:#74839d;
+}
+
+body{margin:0;color:var(--ink);background:var(--page);font:15px/1.5 var(--sans);font-variant-numeric:tabular-nums}
 .wrap{max-width:1220px;margin:0 auto;width:92%}
 header{background:var(--dark);color:white}
 .top,.row,.intro,.logo,.meta,.controls,.legend,.legend span,.entry{display:flex;align-items:center}
@@ -23,10 +42,10 @@ p{color:var(--muted);margin-top:7px;line-height:1.6}
 .controls{gap:12px}
 label{font-size:12px;font-weight:600;color:var(--muted)}
 select,button,input{font:inherit;color:var(--ink);cursor:pointer}
-select{display:block;background:white;border:1px solid #c8d8d1;padding:8px 11px;font-size:14px;min-width:0;border-radius:7px;font-weight:500}
+select{display:block;background:var(--panel);border:1px solid #c8d8d1;padding:8px 11px;font-size:14px;min-width:0;border-radius:7px;font-weight:500}
 label select{margin-top:5px;width:100%}
-:focus-visible{outline:3px solid #07866c;outline-offset:2px}
-.kpis,.panel{background:white;border:1px solid var(--line);border-radius:15px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.kpis,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:20px;padding:20px 0}
 .kpis div{padding:0 24px;display:grid;gap:2px}
 .kpis div+div{border-left:1px solid var(--line)}
@@ -40,20 +59,20 @@ label select{margin-top:5px;width:100%}
 .legend{gap:18px;margin:17px 0 9px;flex-wrap:wrap}
 .legend span{gap:6px}
 .legend i{width:17px;border-top:3px solid var(--sea)}
-.legend span:nth-child(2) i{border-top:2px dashed #5162af}
-.legend span:nth-child(3) i{border:0;background:#dfe4ff;height:10px}
-.legend span:nth-child(4) i{border:0;background:#d85c24;border-radius:100%;height:9px;width:9px}
+.legend span:nth-child(2) i{border-top:2px dashed var(--accent)}
+.legend span:nth-child(3) i{border:0;background:var(--band);height:10px}
+.legend span:nth-child(4) i{border:0;background:var(--warning);border-radius:100%;height:9px;width:9px}
 #chart{display:block;width:100%;height:240px;cursor:crosshair;touch-action:pan-y;overflow:visible}
-#chart text{fill:var(--muted);font:11px "Segoe UI",sans-serif}
-.readout{background:#f4f7f4;border-radius:8px;padding:10px 12px;gap:10px;flex-wrap:wrap;font-size:13px}
+#chart text{fill:var(--muted);font:11px var(--sans)}
+.readout{background:var(--page);border-radius:8px;padding:10px 12px;gap:10px;flex-wrap:wrap;font-size:13px}
 .readout b{color:var(--sea)}
 .readout .warn{color:var(--warm)}
 #scrub{width:100%;accent-color:var(--sea);margin:14px 0 0}
 .note{margin-top:4px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:17px 0 8px}
 .two select{font-size:13px;padding:8px}
-#events{max-height:335px;overflow:auto;padding-right:4px;scrollbar-color:#bfcfc9 transparent;scrollbar-width:thin}
-.entry{width:100%;text-align:left;padding:11px 8px;border:0;border-bottom:1px solid var(--line);background:white;font-size:14px}
+#events{max-height:335px;overflow:auto;padding-right:4px;scrollbar-color:var(--neutral) transparent;scrollbar-width:thin}
+.entry{width:100%;text-align:left;padding:11px 8px;border:0;border-bottom:1px solid var(--line);background:var(--panel);font-size:14px}
 .entry:last-child{border-bottom-color:transparent}
 .entry[aria-pressed=true]{background:#e5f4ed;border-radius:8px;box-shadow:inset 3px 0 var(--sea)}
 .entry:hover{background:#f1f8f6}
@@ -66,7 +85,7 @@ label select{margin-top:5px;width:100%}
 #bars{margin:22px 0}
 .bar-row{display:grid;grid-template-columns:148px 1fr 65px;align-items:center;gap:12px;margin:12px 0;font-size:14px}
 .bar-row b{text-align:right}
-.track{background:#eaf1ee;border-radius:4px}
+.track{background:var(--control);border-radius:4px}
 .track div{height:12px;background:var(--sea);border-radius:4px}
 .stress p,details p{font-size:14px}
 details{margin-top:18px}
@@ -82,7 +101,7 @@ a{color:var(--sea)}
   .top{height:55px}
   .logo{font-size:17px;gap:7px}
   .logo svg{width:24px}
-  .meta{gap:5px;font:11px "Segoe UI",sans-serif}
+  .meta{gap:5px;font:11px var(--sans)}
   .intro{margin:20px 0 16px}
   .intro .controls{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:8px}
   label{min-width:0}
@@ -100,12 +119,84 @@ a{color:var(--sea)}
   .bar-row{grid-template-columns:119px 1fr 52px;font-size:12px;gap:7px}
   .stress .row{flex-wrap:wrap;gap:12px}
 }
+
+.folio-bar{border-bottom:1px solid var(--border)}
+.folio-nav,.folio-name,.folio-nav button{display:flex;align-items:center}
+.folio-nav{width:min(92%,1220px);margin:auto;min-height:70px;gap:1.45rem;font:600 .94rem/1.3 var(--sans)}
+.folio-name{gap:.65rem;margin-right:auto;font-size:1.06rem;letter-spacing:-.03em}
+.folio-nav a{color:var(--ink);text-decoration:none;padding:.75rem 0}
+.folio-nav a:last-of-type{color:var(--accent)}
+.folio-nav a:hover{text-decoration:underline;text-underline-offset:.25em}
+.folio-nav button{padding:0;justify-content:center;width:40px;height:40px;border:none;border-radius:50%;background:none;flex:none}
+.folio-nav button:hover{background:var(--control);color:var(--accent)}
+.folio-nav button[hidden],[data-theme=dark] .moon,[data-theme=light] .sun{display:none}
+a{text-underline-offset:.2em}
+button,select{min-height:38px}
+select{background:var(--control);border-color:var(--input-edge)}
+select:hover,summary:hover{color:var(--accent)}
+::selection{background:var(--mint);color:var(--page)}
+@media(max-width:520px){
+  .folio-nav{min-height:58px;gap:.45rem;font-size:.84rem}
+  .folio-name{font-size:.87rem;gap:.35rem}
+  .folio-name img{width:22px;height:22px}
+  .folio-nav button{width:32px}
+}
+@media(max-width:355px){
+  .folio-nav{font-size:.76rem;gap:.25rem}
+  .folio-name{font-size:.8rem}
+}
+
+header{background:var(--page);color:var(--ink);border-bottom:1px solid var(--border)}
+.logo{font-size:1.05rem;font-weight:600;letter-spacing:-.02em}
+.logo rect{fill:var(--mint)}
+.logo path{stroke:var(--page)}
+.meta{color:var(--muted)}
+.meta span{color:var(--mint)}
+#chart circle[stroke="white"]{stroke:var(--panel)}
+.legend i{border-radius:2px}
+.entry:hover{background:var(--control)}
+.entry[aria-pressed=true]{background:color-mix(in srgb,var(--mint) 11%,var(--panel))}
+.plot-head{gap:.5rem;flex-wrap:wrap}
+.panel,.kpis{border-radius:12px}
+.kpis div{align-content:start}
+.eyebrow{font-family:ui-monospace,monospace}
+@media(max-width:450px){
+  .logo{font-size:.95rem}
+  .meta{font-size:.68rem}
+  .logo svg{width:20px}
+  .kpis div{padding:0 10px}
+  .kpis span{font-size:.76rem}
+}
 </style>
 </head>
 <body>
-<nav aria-label="Portfolio" style="border-bottom:1px solid #ccc9c2;padding:13px 5%;font:500 15px/1.5 system-ui,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fbfaf7;color:#232220">
-<a style="display:inline-flex;align-items:center;gap:9px;color:inherit;text-decoration:none" href="index.html#work"><img src="mark.svg" width="22" height="22" alt="">Sai Jithin Gubbala</a>
-<a style="color:#9e371d;text-underline-offset:3px" href="index.html#grid-monitor">Back to project</a></nav>
+<div class="folio-bar">
+  <nav class="folio-nav" aria-label="Portfolio">
+    <a class="folio-name" href="index.html#work"><img src="mark.svg?v=3" width="28" height="28" alt="">Sai Jithin Gubbala</a>
+    <a href="index.html#grid-monitor">Back to project</a>
+    <button id="theme" hidden aria-label="Switch to light mode" type="button">
+      <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+      </svg>
+      <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg>
+    </button>
+  </nav>
+</div>
+<script>
+(() => {
+  const root = document.documentElement;
+  const button = document.getElementById('theme');
+  const meta = document.querySelector('meta[name=theme-color]');
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    const light = root.dataset.theme === 'dark';
+    root.dataset.theme = light ? 'light' : 'dark';
+    button.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+    meta.content = getComputedStyle(root).getPropertyValue('--page').trim();
+  });
+})();
+</script>
+
 <header>
   <div class="wrap top">
     <strong class="logo"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
@@ -314,7 +405,7 @@ function draw() {
   let svg = "";
   const tick = Math.ceil((max-min)/25000)*5000;
   for (let val=min; val<=max; val+=tick) {
-    svg += '<path d="M'+left+' '+y(val)+' H'+right+'" stroke="#e3ebe5"/>';
+    svg += '<path d="M'+left+' '+y(val)+' H'+right+'" stroke="var(--border)"/>';
     svg += '<text x="'+(left-6)+'" y="'+(y(val)+4)+'" text-anchor="end">'+fmt(val)+'</text>';
   }
   const ticks = w < 500 ? 3 : 6;
@@ -324,12 +415,12 @@ function draw() {
     svg += '<text x="'+x(h)+'" y="'+(bottom+15)+'" text-anchor="'+align+'">'+day(h)+'</text>' +
       '<text x="'+x(h)+'" y="'+(bottom+29)+'" text-anchor="'+align+'">'+hour(h)+'</text>';
   }
-  svg += '<polygon points="'+points(upper)+' '+points(lower, hours.slice().reverse())+'" fill="#dfe4ff" opacity=".8"/>';
-  svg += '<polyline points="'+points(pred)+'" stroke="#5162af" stroke-width="1.8" stroke-dasharray="4 4" fill="none"/>';
-  svg += '<polyline points="'+points(obs)+'" stroke="#057462" stroke-width="2.3" stroke-linejoin="round" fill="none"/>';
+  svg += '<polygon points="'+points(upper)+' '+points(lower, hours.slice().reverse())+'" fill="var(--band)" opacity=".8"/>';
+  svg += '<polyline points="'+points(pred)+'" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="4 4" fill="none"/>';
+  svg += '<polyline points="'+points(obs)+'" stroke="var(--mint)" stroke-width="2.3" stroke-linejoin="round" fill="none"/>';
   for (const h of hours) {
     if (Math.abs(obs(h)-pred(h)) > threshold)
-      svg += '<circle cx="'+x(h)+'" cy="'+y(obs(h))+'" r="4.3" fill="#d85c24" stroke="white"/>';
+      svg += '<circle cx="'+x(h)+'" cy="'+y(obs(h))+'" r="4.3" fill="var(--warning)" stroke="white"/>';
   }
   chart.innerHTML = svg + '<g id="cursor"></g>';
   $("scrub").min = first;
@@ -342,8 +433,8 @@ function inspect(h) {
   const warn = Math.abs(error) > threshold;
   $("scrub").value = h;
   $("scrub").setAttribute("aria-valuetext", stamp(h) + " UTC");
-  $("cursor").innerHTML = '<path stroke="#607870" stroke-dasharray="3 3" d="M'+chartX(h)+' 10 V'+($("chart").clientHeight-33)+'"/>'+
-    '<circle cx="'+chartX(h)+'" cy="'+chartY(obs)+'" r="6" fill="none" stroke="#173b32" stroke-width="1.5"/>';
+  $("cursor").innerHTML = '<path stroke="var(--muted)" stroke-dasharray="3 3" d="M'+chartX(h)+' 10 V'+($("chart").clientHeight-33)+'"/>'+
+    '<circle cx="'+chartX(h)+'" cy="'+chartY(obs)+'" r="6" fill="none" stroke="var(--ink)" stroke-width="1.5"/>';
   $("reading").innerHTML = "<span>" + stamp(h) + "</span><span>Actual " + fmt(obs) +
     "</span><span>Expected " + fmt(pred) + '</span><b class="'+(warn ? "warn" : "")+'">'+
     (warn ? "Alert " : "Δ ") + signed(error) + " MWh</b>";
