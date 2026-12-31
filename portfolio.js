@@ -12,7 +12,7 @@ const filters=all('.filters button');
 function themeLabel(){
  const mode=root.dataset.theme==='dark'?'light':'dark';
  theme.setAttribute('aria-label','Switch to '+mode+' mode');
- document.querySelector('meta[name=theme-color]').content=mode==='light'?'#090c12':'#f6f9fd';
+ document.querySelector('meta[name=theme-color]').content=mode==='light'?'#090b12':'#f6f9fd';
 }
 themeLabel();
 theme.onclick=()=>{
@@ -62,9 +62,9 @@ function setView(view){
  all('.views button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.view===view)));
 }
 all('.views button').forEach(b=>b.onclick=()=>{
- setView(b.dataset.view);try{localStorage.setItem('jithin-view',b.dataset.view)}catch{}
+ setView(b.dataset.view);try{localStorage.setItem('jithin-studio-view',b.dataset.view)}catch{}
 });
-try{setView(localStorage.getItem('jithin-view'))}catch{}
+try{setView(localStorage.getItem('jithin-studio-view'))}catch{}
 const depth=$('#depth');
 function showHits(){
  $('#depth-result').innerHTML=hits[depth.value].map((n,i)=>
@@ -73,6 +73,7 @@ function showHits(){
 }
 depth.oninput=showHits;showHits();
 const stroke=(d,c='currentColor',w=1.1)=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="none"/>';
+
 const studies={
  'hybrid-search':{
    repo:'retrieval-benchmark',report:['search-report.html','Explore 300 queries'],
@@ -123,10 +124,13 @@ const studies={
    credit:'Adapted from <a href="https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset">Fanaee-T, UCI Bike Sharing</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.'
  }
 };
-const dlg=$('dialog');
+
+const narrative={"hybrid-search": {"question": "Will the right paper make the top three?", "lead": "An AI assistant can miss the answer if it reads only the first three results. I compared keyword search, search by meaning and a combination of both.", "decision": "I combined results by rank because the two search engines score papers on different scales. Then I checked how often each method put a relevant paper within the first three results.", "finding": "Combining both methods helped on balance, with 220 successful searches against 210 for keywords alone. But on query 303, the only relevant paper fell from second to seventeenth.", "limit": "These results cover scientific papers. I’d repeat the test on technical manuals and check whether the assistant actually answers more questions correctly.", "stats": [["5,183", "Scientific papers"], ["300", "Test queries"], ["220", "Top-three hits with hybrid search"]]}, "grid-monitor": {"question": "Do six alerts need six investigations?", "lead": "A busy morning can be perfectly normal for the electricity grid. I replayed a year of German electricity demand to find hours when usage departed from the expected pattern.", "decision": "I used 2024 forecast errors to set the alert threshold before replaying 2025. I grouped consecutive alerts so an analyst could review one stretch of unusual demand together.", "finding": "On 8 January, six consecutive hours triggered alerts. The largest gap of the year came at 05:00 UTC, when demand exceeded the forecast by 5,845 MWh. The dashboard grouped all six into one review.", "limit": "The dataset has no confirmed incident labels. I’d ask grid analysts to review flagged periods and a sample of quiet hours to check for false alarms and missed events.", "stats": [["8,760", "Hours replayed"], ["104", "Flagged hours"], ["65", "Periods to review"]]}, "triage": {"question": "When should a support ticket go to a person?", "lead": "Two customers can describe the same problem in slightly different words. I built a banking support inbox that suggests a route and flags uncertain cases for human review.", "decision": "I tuned the confidence threshold on separate examples to balance accuracy against the number of tickets reviewers would handle. The inbox also shows similar cases so reviewers can check and correct a suggestion.", "finding": "“How do I track my card?” got the correct delivery suggestion. Changing “track” to “locate” led the model to predict a new card request. Its lower confidence sent that ticket to review.", "limit": "The test used English banking questions. I’d check the policy on new, anonymised tickets and measure how often reviewers correct each type of suggestion.", "stats": [["3,080", "Test tickets"], ["2,411", "Suggested routes"], ["95.35%", "Accuracy among suggestions"]]}, "evidence": {"question": "When should a document assistant say “I don’t know”?", "lead": "A passage can share words with a question and still lack the answer. I built a local assistant that shows the source text and checks for missing evidence.", "decision": "I added a check before the model writes an answer. If too many key terms from the question are missing from the retrieved passages, the assistant stops and explains that it lacks evidence.", "finding": "An early version answered a database password question with “JOIN” because it found a page about SQL. The new check stopped that answer and still let the model explain what an INNER JOIN returns.", "limit": "The four examples are development checks. Matching words can miss paraphrases or accept irrelevant passages. I’d test unseen questions and count both unsupported answers and unnecessary refusals.", "stats": [["8", "Sample documents"], ["16", "Search test questions"], ["4", "Recorded answer checks"]]}, "forecast": {"question": "Can last week’s rush hour predict today’s bike rentals?", "lead": "I tested whether recent rental counts could improve an hourly bike forecast for Washington, DC. The simplest comparison was the same hour one week earlier.", "decision": "I kept the data in time order and restored missing hours so that a weekly comparison always looked back exactly seven days. The model used only information available before each forecast.", "finding": "At 5 pm on 18 September 2012, the previous week’s count suggested 970 rentals. The model forecast about 342. The actual count was 338.", "limit": "Each forecast uses the latest observed hour. To test whether this helps plan a full day, I’d forecast all 24 hours using only information available the night before.", "stats": [["2,543", "Test hours"], ["29.14", "Average miss in rentals per hour"], ["56.1%", "Lower error than the weekly baseline"]]}};
+const dlg=$('#study'),finder=$('#finder'),field=$('.query input');
 let returnLink=null;
 const originTitle=document.title;
 const session=String(Date.now());
+const escapeText=str=>str.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function sync(){
  const id=location.hash.slice(1);
  if(!Object.hasOwn(studies,id)){
@@ -134,13 +138,16 @@ function sync(){
    document.title=originTitle;
    return;
  }
- const s=studies[id];
+ if(finder.open)finder.close();
+ const s=studies[id],n=narrative[id];
  const card=projects.find(p=>p.hash===location.hash);
  if(card.closest('.case').hidden)filterBy('all');
  if(returnLink?.hash!==location.hash)returnLink=card;
  const title=card.querySelector('.title').textContent;
  document.title=title+' · Sai Jithin Gubbala';
- $('dialog article').innerHTML='<h2 id="case-name">'+title+'</h2><p>'+s.lead+'</p><div class="actions">'+(s.report?'<a class="primary" href="'+s.report[0]+'">'+s.report[1]+'</a>':'')+'<a href="https://github.com/GubbalaSaiJithin/'+s.repo+'">View on GitHub</a></div><h3>How it works</h3><p>'+s.method+'</p><div class="panel">'+s.panel+'</div><h3>What the results show</h3><p>'+s.takeaway+'</p><p class="credit">'+s.credit+'</p>';
+ const stats=n.stats.map(([value,label])=>'<div><dt>'+escapeText(label)+'</dt><dd>'+escapeText(value)+'</dd></div>').join('');
+ const links='<div class="actions">'+(s.report?'<a class="primary" href="'+s.report[0]+'">'+s.report[1]+'</a>':'')+'<a href="https://github.com/GubbalaSaiJithin/'+s.repo+'">View on GitHub</a></div>';
+ $('#study article').innerHTML='<p class="project-label">'+title+'</p><h2 id="case-name">'+escapeText(n.question)+'</h2><p>'+escapeText(n.lead)+'</p>'+links+'<dl class="stats">'+stats+'</dl><h3>How I built it</h3><p>'+escapeText(n.decision)+'</p><details><summary>Technical details</summary><p>'+s.method+'</p></details><div class="panel">'+s.panel+'</div><h3>What I found</h3><p>'+escapeText(n.finding)+'</p><details><summary>More results</summary><p>'+s.takeaway+'</p></details><h3>What I’d test next</h3><p>'+escapeText(n.limit)+'</p><p class="credit">'+s.credit+'</p>';
  $('.panel').oninput=s.update;s.update();
  if(!dlg.open)dlg.showModal();
  dlg.scrollTop=0;
@@ -162,13 +169,67 @@ dlg.addEventListener('close',()=>{
  if(!returnLink||returnLink.closest('.case').hidden)return;
  returnLink.focus({preventScroll:true});
  const box=returnLink.getBoundingClientRect();
- if(box.top<0||box.bottom>innerHeight)returnLink.scrollIntoView({block:'center',behavior:'instant'});
+ if(box.top<0||box.bottom>innerHeight-100)returnLink.scrollIntoView({block:'center',behavior:'instant'});
 });
-dlg.addEventListener('click',e=>{if(e.target===dlg){
- const r=dlg.getBoundingClientRect();
- if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeStudy();
-}});
+for(const el of [finder,dlg])el.addEventListener('click',e=>{
+ if(e.target!==el)return;
+ const r=el.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)
+   el===dlg?closeStudy():el.close();
+});
 $('#close').onclick=closeStudy;
+const matches=all('.matches a');
+const visible=()=>matches.filter(a=>!a.hidden);
+function narrow(){
+ const q=field.value.trim().toLowerCase().split(/\s+/);
+ matches.forEach(a=>{
+  const text=[a.textContent,a.dataset.search,a.dataset.target].join(' ').toLowerCase();
+  a.hidden=!q.every(t=>text.includes(t));
+ });
+ $('#no-results').hidden=visible().length>0;
+}
+function openSearch(){
+ if(dlg.open)return;
+ setMenu(false);field.value='';narrow();finder.showModal();finder.scrollTop=0;field.focus();
+}
+$('#find').onclick=openSearch;
+$('#finish').onclick=()=>finder.close();
+field.oninput=narrow;
+matches.forEach(a=>a.addEventListener('click',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+ finder.close();
+ if(a.dataset.target){
+   e.preventDefault();const p=projects.find(p=>p.hash===a.hash);
+   p.click();
+ }
+}));
+document.addEventListener('keydown',e=>{
+ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){
+   e.preventDefault();if(finder.open)finder.close();else openSearch();
+ }
+ if(!finder.open)return;
+ if(e.key==='Escape'){e.preventDefault();finder.close();return}
+ const opts=[field,...visible()];
+ if(['ArrowDown','ArrowUp'].includes(e.key)){
+    e.preventDefault();
+    const nx=opts.indexOf(document.activeElement)+(e.key==='ArrowDown'?1:-1);
+    opts[(nx+opts.length)%opts.length].focus();
+ }
+ if(e.key==='Enter'&&e.target===field){e.preventDefault();visible()[0]?.click()}
+});
+const checkpoints=all('.navlinks a').map(link=>[link,$(link.hash)]);
+const dock=$('.dock');
+function showPosition(){
+ const length=document.documentElement.scrollHeight-innerHeight;
+ $('.progress').style.setProperty('--pos',Math.min(1,scrollY/Math.max(1,length)));
+ const active=checkpoints.filter(([a,section])=>section.getBoundingClientRect().top<=innerHeight*.42).pop();
+ const current=length-scrollY<6?checkpoints.at(-1):active;
+ checkpoints.forEach(([a])=>{if(a===current?.[0])a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+ dock.classList.toggle('low',dock.getBoundingClientRect().top>innerHeight/2);
+}
+window.addEventListener('scroll',showPosition,{passive:true});
+window.addEventListener('resize',showPosition);
+new ResizeObserver(showPosition).observe(document.body);
 window.addEventListener('hashchange',sync);
 root.classList.add('js');
-sync();
+sync();showPosition();
