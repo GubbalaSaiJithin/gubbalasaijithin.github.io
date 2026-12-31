@@ -54,7 +54,7 @@
  let atlas;
  function palette(){
    const dark=root.dataset.theme==='dark';
-   const colors=dark?[[100,242,251],[74,163,255],[109,111,255],[188,130,255]]:[[0,130,172],[27,98,220],[73,50,203],[128,61,195]];
+   const colors=dark?[[83,220,199],[141,246,165],[197,249,105],[238,255,190]]:[[0,114,106],[20,107,81],[73,120,23],[102,130,24]];
    atlas=document.createElement('canvas');
    atlas.width=64*16;atlas.height=16;
    const c=atlas.getContext('2d');
