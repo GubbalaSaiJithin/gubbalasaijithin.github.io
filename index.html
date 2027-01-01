@@ -13,8 +13,8 @@
 <meta property="og:type" content="website">
 <meta property="og:description" content="Explore five projects in search, time series and generative AI, with interactive results and source code.">
 <meta property="og:url" content="https://gubbalasaijithin.github.io/">
-<meta property="og:image" content="https://gubbalasaijithin.github.io/studio-preview.png">
-<meta property="og:image:alt" content="Sai Jithin Gubbala · AI and machine learning portfolio with a waving robot">
+<meta property="og:image" content="https://gubbalasaijithin.github.io/portrait-preview.png">
+<meta property="og:image:alt" content="Sai Jithin Gubbala · AI and machine learning portfolio with a portrait of Sai Jithin">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,7 +22,7 @@
 <link rel="preload" href="fonts/dm-sans-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="portfolio.css?v=6">
+<link rel="stylesheet" href="portfolio.css?v=7">
 <script defer src="experiments.js?v=2"></script>
 <script defer src="portfolio.js?v=6"></script>
 <script defer src="point-cloud.js?v=6"></script>
@@ -240,7 +240,7 @@
     <div class="portrait">
       <div class="orbit" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="starlight" aria-hidden="true"><svg class="shape" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 0C18 11 21 14 32 16C21 18 18 21 16 32C14 21 11 18 0 16C11 14 14 11 16 0Z"/></svg><svg class="shape" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 0C18 11 21 14 32 16C21 18 18 21 16 32C14 21 11 18 0 16C11 14 14 11 16 0Z"/></svg><svg class="shape" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 0C18 11 21 14 32 16C21 18 18 21 16 32C14 21 11 18 0 16C11 14 14 11 16 0Z"/></svg></div>
-      <img class="buddy" src="art/assistant-studio.webp" width="1254" height="1254" alt="A small white robot waving hello" fetchpriority="high">
+      <img id="photo" src="art/sai-jithin.webp" width="1254" height="1254" alt="Sai Jithin Gubbala in a grey blazer and white shirt" fetchpriority="high">
       <a href="#work" class="bubble">Explore my work <svg class="icon" aria-hidden="true"><use href="#i-layout-grid"/></svg></a>
     </div>
     <h1 id="headline"><span>Hi, I’m Sai Jithin Gubbala.</span>
@@ -386,10 +386,10 @@
       <p>In my benchmark, hybrid search found a relevant paper in the top three for 220 of 300 queries. Keyword search did that for 210. But on query 303, combining methods pushed the right paper from second place to seventeenth.</p>
       <a href="#lab" id="try-query">Try query 303 in the playground <svg class="icon" aria-hidden="true"><use href="#i-corner-down-left"/></svg></a>
     </div>
-    <figure class="photograph">
-      <img id="photo" src="art/sai-jithin.webp" alt="Sai Jithin Gubbala in a grey blazer and white shirt" width="1254" height="1254" loading="lazy" decoding="async">
-      <span class="star-pair" aria-hidden="true"><svg class="shape" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 0C18 11 21 14 32 16C21 18 18 21 16 32C14 21 11 18 0 16C11 14 14 11 16 0Z"/></svg><svg class="shape" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 0C18 11 21 14 32 16C21 18 18 21 16 32C14 21 11 18 0 16C11 14 14 11 16 0Z"/></svg></span>
-    </figure>
+    <div class="assistant" aria-hidden="true">
+      <img class="buddy" src="art/assistant-studio.webp" width="1254" height="1254" alt="" loading="lazy" decoding="async">
+      <span class="star-pair"><svg class="shape" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 0C18 11 21 14 32 16C21 18 18 21 16 32C14 21 11 18 0 16C11 14 14 11 16 0Z"/></svg><svg class="shape" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 0C18 11 21 14 32 16C21 18 18 21 16 32C14 21 11 18 0 16C11 14 14 11 16 0Z"/></svg></span>
+    </div>
   </div>
   <ol class="timeline"><li><svg class="icon" aria-hidden="true"><use href="#i-graduation-cap"/></svg><div><h3>M.Sc. Big Data and Artificial Intelligence</h3><span>SRH University · Berlin</span><p>My coursework covers data analysis, business intelligence, cloud solutions and AI use cases.</p></div><small>2025 – 2027, expected</small></li><li><svg class="icon" aria-hidden="true"><use href="#i-briefcase-business"/></svg><div><h3>Web Application Intern</h3><span>Marvel Infratech</span><p>I helped design web pages and adapted interfaces to customer requirements.</p></div><small>Jul – Nov 2024</small></li><li><svg class="icon" aria-hidden="true"><use href="#i-graduation-cap"/></svg><div><h3>B.E. Computer Science and Engineering</h3><span>Neil Gogte Institute of Technology · Hyderabad</span><p>I specialised in artificial intelligence and machine learning.</p></div><small>2021 – 2025</small></li></ol>
   <div class="skills"><h3>Tools I use</h3><p>Python, SQL, R, pandas, scikit-learn, PyTorch, Hugging Face Transformers, Flask, Git and Azure</p>
