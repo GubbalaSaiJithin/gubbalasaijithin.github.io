@@ -12,7 +12,7 @@ const filters=all('.filters button');
 function themeLabel(){
  const mode=root.dataset.theme==='dark'?'light':'dark';
  theme.setAttribute('aria-label','Switch to '+mode+' mode');
- document.querySelector('meta[name=theme-color]').content=mode==='light'?'#0a0c0c':'#f7f8f3';
+ document.querySelector('meta[name=theme-color]').content=mode==='light'?'#090b12':'#f6f9fd';
 }
 themeLabel();
 theme.onclick=()=>{
@@ -52,7 +52,7 @@ $('#copy').onclick=async function(){
 function filterBy(group){
  filters.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.filter===group)));
  cards.forEach(p=>p.hidden=group!=='all'&&group!==p.dataset.group);
- grid.dataset.filter=group;
+
  $('#count').textContent=cards.filter(x=>!x.hidden).length+' projects shown';
 }
 filters.forEach(b=>b.onclick=()=>filterBy(b.dataset.filter));
@@ -62,9 +62,9 @@ function setView(view){
  all('.views button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.view===view)));
 }
 all('.views button').forEach(b=>b.onclick=()=>{
- setView(b.dataset.view);try{localStorage.setItem('jithin-lab-view',b.dataset.view)}catch{}
+ setView(b.dataset.view);try{localStorage.setItem('jithin-studio-view',b.dataset.view)}catch{}
 });
-try{setView(localStorage.getItem('jithin-lab-view'))}catch{}
+try{setView(localStorage.getItem('jithin-studio-view'))}catch{}
 const stroke=(d,c='currentColor',w=1.1)=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="none"/>';
 
 const studies={
@@ -112,7 +112,7 @@ const studies={
    panel:'<label for="day">First seven complete test days · Washington, DC</label><select id="day">'+Object.keys(results.bike).map(k=>'<option>'+k+'</option>').join('')+'</select><output></output>',
    update(){const a=results.bike[$('#day').value],mx=Math.max(...a.flat());const err=i=>(a.reduce((n,x)=>n+Math.abs(x[0]-x[i]),0)/24).toFixed(1);
    const plot=i=>a.map((x,j)=>(j?'L':'M')+(10+20*j)+' '+(140-x[i]*130/mx)).join(' ');
-   $('.panel output').innerHTML='<svg class="plot" viewBox="0 0 480 175" role="img" aria-label="Hourly rentals and two forecasts on the selected date">'+stroke('M10 140h460','var(--rule)')+stroke(plot(2),'var(--muted)',1.55).replace('<path','<path stroke-dasharray="5 6"')+stroke(plot(1),'var(--accent)',3)+stroke(plot(0),'var(--ink)',2.5)+'<g fill="currentColor" font-size="17"><text x="10" y="165">00:00</text><text x="222" y="165">12:00</text><text x="427" y="165">23:00</text></g></svg><p class="note">Solid · observed &nbsp; <strong>Green · forecast</strong> &nbsp; Dashed · prior week</p>Mean absolute error for this day was '+err(1)+' rentals per hour for the model and '+err(2)+' for the weekly baseline.'},
+   $('.panel output').innerHTML='<svg class="plot" viewBox="0 0 480 175" role="img" aria-label="Hourly rentals and two forecasts on the selected date">'+stroke('M10 140h460','var(--rule)')+stroke(plot(2),'var(--muted)',1.55).replace('<path','<path stroke-dasharray="5 6"')+stroke(plot(1),'var(--accent)',3)+stroke(plot(0),'var(--ink)',2.5)+'<g fill="currentColor" font-size="17"><text x="10" y="165">00:00</text><text x="222" y="165">12:00</text><text x="427" y="165">23:00</text></g></svg><p class="note">Solid · observed &nbsp; <strong>Blue · forecast</strong> &nbsp; Dashed · prior week</p>Mean absolute error for this day was '+err(1)+' rentals per hour for the model and '+err(2)+' for the weekly baseline.'},
    takeaway:'Across 2,543 test hours the average absolute error was 29.14 rentals per hour versus 66.43 for the weekly baseline. This evaluation covers rolling one-hour predictions. Forecasting a whole day ahead would require a different test.',
    credit:'Adapted from <a href="https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset">Fanaee-T, UCI Bike Sharing</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.'
  }
@@ -159,10 +159,10 @@ all('[data-slug]').forEach(p=>{
 });
 dlg.addEventListener('cancel',e=>{e.preventDefault();closeStudy()});
 dlg.addEventListener('close',()=>{
- if(!returnLink||returnLink.closest('.case').hidden)return;
+ if(!returnLink||returnLink.closest('.case')?.hidden)return;
  returnLink.focus({preventScroll:true});
  const box=returnLink.getBoundingClientRect();
- if(box.top<92||box.bottom>innerHeight-15)returnLink.scrollIntoView({block:'center',behavior:'instant'});
+ if(box.top<94||box.bottom>innerHeight-12)returnLink.scrollIntoView({block:'center',behavior:'instant'});
 });
 for(const el of [finder,dlg])el.addEventListener('click',e=>{
  if(e.target!==el)return;
@@ -297,68 +297,14 @@ sync();showPosition();
   board.addEventListener('click', point);
   find('.lab-nav button:first-child').onclick = () => inspect(selected === 0 ? last : selected-1);
   find('.lab-nav button:last-child').onclick = () => inspect(selected === last ? 0 : selected+1);
+  const example = document.getElementById('try-query');
+  if (example) example.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    find('[name="lab-method"][value="rrf"]').checked = true;
+    find('[name="lab-depth"][value="3"]').checked = true;
+    update();
+    inspect(queries.findIndex(row => row[0] === 303));
+  });
   demo.classList.add('lab-mounted');
   update();
-})();
-
-// Render a local, luminance-based point portrait only on request.
-(()=>{
- const photo=$('#photo'), frame=$('.portrait'), canvas=$('#particles');
- const buttons=all('.switch button'), motion=matchMedia('(prefers-reduced-motion: reduce)');
- const size=196;
- let points,ctx,x=0,y=0,tx=0,ty=0,raf=0;
- function sample(){
-   const temp=document.createElement('canvas');
-   temp.width=temp.height=size;
-   const source=temp.getContext('2d',{willReadFrequently:true});
-   source.drawImage(photo,0,0,size,size);
-   const p=source.getImageData(0,0,size,size).data;
-   ctx=canvas.getContext('2d',{alpha:false});
-   points=Array.from({length:48},()=>[]);
-   for(let j=0;j<size;j++)for(let i=0;i<size;i++){
-     const n=(j*size+i)*4;
-     const l=(p[n]*.3+p[n+1]*.6+p[n+2]*.1)/255;
-     const a=(i+.5)/size,b=(j+.5)/size;
-     const depth=Math.exp(-((a-.5)**2*17+(b-.375)**2*10));
-     const z=.76*depth+l*.46-.23;
-     points[Math.min(47,Math.floor(l*48))].push([1000*a,1000*b,z]);
-   }
- }
- function paint(){
-   raf=0;
-   x+=(tx-x)*.16;y+=(ty-y)*.16;
-   ctx.fillStyle='#050908';ctx.fillRect(0,0,1000,1000);
-   points.forEach((pts,k)=>{
-     const q=k/47, s=1.35+q**.72*3.86;
-     ctx.fillStyle='rgb('+Math.round(20+221*q)+' '+Math.round(37+218*q**.58)+' '+Math.round(19+179*q**1.05)+')';
-     for(const [a,b,z] of pts)ctx.fillRect(a+x*z-s/2,b+y*z-s/2,s,s);
-   });
-   if(Math.abs(x-tx)+Math.abs(y-ty)>.14)raf=requestAnimationFrame(paint);
- }
- function move(u=0,v=0){
-   if(motion.matches)return;
-   tx=u;ty=v;
-   if(!raf)raf=requestAnimationFrame(paint);
- }
- function enable(){
-   if(!photo.naturalWidth)return;
-   $('.switch').hidden=false;
-   for(const btn of buttons)btn.onclick=()=>{
-     const view=btn.dataset.render;
-     if(view==='cloud'){
-       try{if(!points)sample();paint()}catch{$('.switch').hidden=true;return}
-     }
-     frame.dataset.view=view;
-     for(const b of buttons)b.setAttribute('aria-pressed',String(b===btn));
-   };
- }
- canvas.addEventListener('pointermove',ev=>{
-   const box=canvas.getBoundingClientRect();
-   move(((ev.clientX-box.x)/box.width-.5)*68,((ev.clientY-box.y)/box.height-.5)*58);
- });
- canvas.addEventListener('pointerleave',()=>move());
- canvas.addEventListener('pointercancel',()=>move());
- if(location.protocol!=='file:'||photo.src.startsWith('data:')){
-   if(photo.complete)enable();else photo.addEventListener('load',enable,{once:true});
- }
 })();
